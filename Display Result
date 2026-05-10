@@ -1,0 +1,105 @@
+
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.*;
+
+public class Experiment3 extends JFrame implements ActionListener{
+
+    JTextField r,n,s1,s2,s3,s4,s5;
+    JButton b;
+
+    Experiment3(){
+
+        setTitle("Student Details");
+        setSize(350,400);
+        setLayout(new GridLayout(9,2,5,5));
+
+        add(new JLabel("Roll No"));
+        r=new JTextField();
+        add(r);
+
+        add(new JLabel("Name"));
+        n=new JTextField();
+        add(n);
+
+        add(new JLabel("Sub1"));
+        s1=new JTextField();
+        add(s1);
+
+        add(new JLabel("Sub2"));
+        s2=new JTextField();
+        add(s2);
+
+        add(new JLabel("Sub3"));
+        s3=new JTextField();
+        add(s3);
+
+        add(new JLabel("Sub4"));
+        s4=new JTextField();
+        add(s4);
+
+        add(new JLabel("Sub5"));
+        s5=new JTextField();
+        add(s5);
+
+        b=new JButton("Submit");
+        b.addActionListener(this);
+
+        add(new JLabel());
+        add(b);
+
+        setVisible(true);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+    }
+
+    public void actionPerformed(ActionEvent e){
+
+        try{
+
+            String name=n.getText();
+            String roll=r.getText();
+
+            int m1=Integer.parseInt(s1.getText());
+            int m2=Integer.parseInt(s2.getText());
+            int m3=Integer.parseInt(s3.getText());
+            int m4=Integer.parseInt(s4.getText());
+            int m5=Integer.parseInt(s5.getText());
+
+            int total=m1+m2+m3+m4+m5;
+            float per=total/5.0f;
+
+            String status;
+
+            if(per>=66)
+                status="Distinction";
+            else if(per>=60)
+                status="First Class";
+            else if(per>=50)
+                status="Second Class";
+            else if(per>=40)
+                status="Pass";
+            else
+                status="ATKT";
+
+            JFrame f=new JFrame("Result");
+
+            f.setSize(300,250);
+            f.setLayout(new GridLayout(5,1));
+
+            f.add(new JLabel("Name : "+name));
+            f.add(new JLabel("Roll : "+roll));
+            f.add(new JLabel("Total : "+total));
+            f.add(new JLabel("Percentage : "+per+"%"));
+            f.add(new JLabel("Status : "+status));
+
+            f.setVisible(true);
+
+        }catch(Exception ex){
+            JOptionPane.showMessageDialog(this,"Enter valid marks");
+        }
+    }
+
+    public static void main(String args[]){
+        new Experiment3();
+    }
+}
